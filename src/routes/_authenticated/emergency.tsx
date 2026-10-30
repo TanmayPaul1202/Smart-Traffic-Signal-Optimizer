@@ -4,7 +4,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Ambulance, Flame, ShieldAlert, Loader2, Siren } from "lucide-react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/app-shell";
-import { Panel, Loading, Empty, ErrorState, StatusBadge } from "@/components/kit";
+import { Panel, Loading, ErrorState, StatusBadge } from "@/components/kit";
 import { supabase } from "@/integrations/supabase/client";
 import { emergenciesQuery, intersectionsQuery } from "@/lib/queries";
 import { useAuth } from "@/hooks/use-auth";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 import { DIRECTIONS } from "@/lib/traffic/engine";
 
 export const Route = createFileRoute("/_authenticated/emergency")({
-  head: () => ({ meta: [{ title: "Emergency Priority – SmartJunction AI" }, { name: "description", content: "Request green-corridor priority for emergency vehicles." }] }),
+  head: () => ({ meta: [{ title: "Emergency Priority – Smart Traffic Signal Optimizer" }, { name: "description", content: "Request green-corridor priority for emergency vehicles." }] }),
   component: EmergencyPage,
 });
 
@@ -25,6 +25,12 @@ const TYPES = [
   { v: "ambulance", label: "Ambulance", icon: Ambulance },
   { v: "fire", label: "Fire", icon: Flame },
   { v: "police", label: "Police", icon: ShieldAlert },
+] as const;
+
+const DEMO_REQUESTS = [
+  { vehicle: "ambulance", direction: "east", priority: "critical", status: "active", intersection: "SJ-102 · Silk Board Junction", ageMinutes: 3, notes: "Unit AMB-14 · City General Hospital" },
+  { vehicle: "fire", direction: "north", priority: "high", status: "pending", intersection: "SJ-101 · MG Road × Brigade Road", ageMinutes: 8, notes: "Fire tender FT-06 · corridor clearance requested" },
+  { vehicle: "police", direction: "west", priority: "medium", status: "completed", intersection: "SJ-104 · KR Puram Signal", ageMinutes: 24, notes: "Patrol vehicle P-22 · route cleared" },
 ] as const;
 
 function EmergencyPage() {
@@ -142,7 +148,24 @@ function EmergencyPage() {
           )}
         </Panel>
         <Panel title="Event history" subtitle="Updates live">
-          {list.isLoading ? <Loading /> : list.error ? <ErrorState error={list.error} /> : !list.data?.length ? <Empty label="No emergency requests yet" /> : (
+          {list.isLoading ? <Loading /> : list.error ? <ErrorState error={list.error} /> : !list.data?.length ? (
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                <span className="rounded-full bg-sky-100 px-2 py-0.5 font-semibold uppercase tracking-wide text-sky-800">Examples</span>
+                <span>Sample dispatch activity · not live requests</span>
+              </div>
+              {DEMO_REQUESTS.map((r) => (
+                <div key={`${r.vehicle}-${r.intersection}`} className="flex flex-wrap items-center gap-3 rounded-lg border border-dashed p-3 text-sm">
+                  <StatusBadge status={r.status} />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold capitalize text-navy">{r.vehicle} · from {r.direction} · {r.priority}</p>
+                    <p className="truncate text-xs text-muted-foreground">{r.intersection} · {r.ageMinutes} min ago · {r.notes}</p>
+                  </div>
+                </div>
+              ))}
+              <p className="pt-1 text-xs text-muted-foreground">Submitted requests will appear here and replace these examples.</p>
+            </div>
+          ) : (
             <div className="space-y-2">
               {list.data.map((r) => (
                 <div key={r.id} className="flex flex-wrap items-center gap-3 rounded-lg border p-3 text-sm">

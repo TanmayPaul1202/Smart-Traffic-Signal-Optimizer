@@ -4,7 +4,7 @@ import { lightFor, type Direction, type SimState } from "@/lib/traffic/engine";
 function SignalHead({ light }: { light: "green" | "amber" | "red" }) {
   const lamp = (on: boolean, cls: string) => <span className={cn("h-3 w-3 rounded-full", on ? cn(cls, "signal-glow") : "bg-signal-off")} />;
   return (
-    <div className="flex flex-col gap-1 rounded-md bg-navy p-1">
+    <div className="flex flex-col gap-1 rounded-md bg-[#0b1220] p-1 ring-1 ring-white/10">
       {lamp(light === "red", "bg-signal-red text-signal-red")}
       {lamp(light === "amber", "bg-signal-amber text-signal-amber")}
       {lamp(light === "green", "bg-signal-green text-signal-green")}

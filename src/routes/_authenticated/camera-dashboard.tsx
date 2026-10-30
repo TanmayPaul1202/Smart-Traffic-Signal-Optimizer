@@ -15,9 +15,9 @@ import { IntersectionPicker } from "./simulator";
 export const Route = createFileRoute("/_authenticated/camera-dashboard")({
   head: () => ({
     meta: [
-      { title: "Camera & Simulator Dashboard – SmartJunction AI" },
+      { title: "Camera & Simulator Dashboard – Smart Traffic Signal Optimizer" },
       { name: "description", content: "Officers' uploaded camera photos and AI vehicle counts beside the live simulator." },
-      { property: "og:title", content: "Camera & Simulator Dashboard – SmartJunction AI" },
+      { property: "og:title", content: "Camera & Simulator Dashboard – Smart Traffic Signal Optimizer" },
       { property: "og:description", content: "Compare AI camera counts with the live intersection simulator." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

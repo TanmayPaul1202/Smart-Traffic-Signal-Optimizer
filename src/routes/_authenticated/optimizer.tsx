@@ -10,7 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Label } from "@/components/ui/label";
 
 export const Route = createFileRoute("/_authenticated/optimizer")({
-  head: () => ({ meta: [{ title: "Adaptive Signal Optimizer – SmartJunction AI" }, { name: "description", content: "Compare adaptive and fixed-time signal control." }] }),
+  head: () => ({ meta: [{ title: "Adaptive Signal Optimizer – Smart Traffic Signal Optimizer" }, { name: "description", content: "Compare adaptive and fixed-time signal control." }] }),
   component: OptimizerPage,
 });
 

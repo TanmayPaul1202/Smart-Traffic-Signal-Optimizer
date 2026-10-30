@@ -68,9 +68,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "SmartJunction AI – Adaptive Traffic Management" },
+      { title: "Smart Traffic Signal Optimizer – Adaptive Traffic Management" },
       { name: "description", content: "AI vehicle detection, adaptive signal timing, emergency priority and traffic analytics." },
-      { property: "og:title", content: "SmartJunction AI – Adaptive Traffic Management" },
+      { property: "og:title", content: "Smart Traffic Signal Optimizer – Adaptive Traffic Management" },
       { property: "og:description", content: "AI vehicle detection, adaptive signal timing, emergency priority and traffic analytics." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

@@ -9,7 +9,7 @@ import { byHour, modeSummary } from "@/lib/charts";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/analytics")({
-  head: () => ({ meta: [{ title: "Traffic Analytics – SmartJunction AI" }, { name: "description", content: "Volume, waiting time, queues, efficiency and estimated emissions." }] }),
+  head: () => ({ meta: [{ title: "Traffic Analytics – Smart Traffic Signal Optimizer" }, { name: "description", content: "Volume, waiting time, queues, efficiency and estimated emissions." }] }),
   component: Analytics,
 });
 

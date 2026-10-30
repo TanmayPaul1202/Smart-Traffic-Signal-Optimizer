@@ -15,7 +15,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/intersections/")({
-  head: () => ({ meta: [{ title: "Intersections – SmartJunction AI" }, { name: "description", content: "Manage monitored intersections." }] }),
+  head: () => ({ meta: [{ title: "Intersections – Smart Traffic Signal Optimizer" }, { name: "description", content: "Manage monitored intersections." }] }),
   component: List,
 });
 

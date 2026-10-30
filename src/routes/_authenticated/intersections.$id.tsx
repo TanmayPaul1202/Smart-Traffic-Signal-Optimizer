@@ -18,7 +18,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/intersections/$id")({
-  head: () => ({ meta: [{ title: "Intersection details – SmartJunction AI" }, { name: "description", content: "Signal status, configuration and monitoring." }] }),
+  head: () => ({ meta: [{ title: "Intersection details – Smart Traffic Signal Optimizer" }, { name: "description", content: "Signal status, configuration and monitoring." }] }),
   component: Detail,
 });
 

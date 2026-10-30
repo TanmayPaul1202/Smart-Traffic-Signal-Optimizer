@@ -11,7 +11,7 @@ import { DEMAND_PRESETS, DIRECTIONS, metrics, type Mode } from "@/lib/traffic/en
 import { toast } from "sonner";
 
 export const Route = createFileRoute("/_authenticated/simulator")({
-  head: () => ({ meta: [{ title: "Live Intersection Simulator – SmartJunction AI" }, { name: "description", content: "Four-way intersection simulation with adaptive signals." }] }),
+  head: () => ({ meta: [{ title: "Live Intersection Simulator – Smart Traffic Signal Optimizer" }, { name: "description", content: "Four-way intersection simulation with adaptive signals." }] }),
   component: SimulatorPage,
 });
 

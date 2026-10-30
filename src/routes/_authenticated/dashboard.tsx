@@ -12,7 +12,7 @@ import { metrics } from "@/lib/traffic/engine";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated/dashboard")({
-  head: () => ({ meta: [{ title: "Dashboard – SmartJunction AI" }, { name: "description", content: "City-wide traffic command overview." }] }),
+  head: () => ({ meta: [{ title: "Dashboard – Smart Traffic Signal Optimizer" }, { name: "description", content: "City-wide traffic command overview." }] }),
   component: Dashboard,
 });
 

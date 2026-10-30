@@ -15,9 +15,9 @@ import { detectVehicles, type Detection } from "@/lib/detection.functions";
 export const Route = createFileRoute("/_authenticated/detection")({
   head: () => ({
     meta: [
-      { title: "AI Vehicle Detection – SmartJunction AI" },
+      { title: "AI Vehicle Detection – Smart Traffic Signal Optimizer" },
       { name: "description", content: "Upload intersection camera images to detect and count vehicles per lane." },
-      { property: "og:title", content: "AI Vehicle Detection – SmartJunction AI" },
+      { property: "og:title", content: "AI Vehicle Detection – Smart Traffic Signal Optimizer" },
       { property: "og:description", content: "Detect, locate and count vehicles by lane from camera images." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

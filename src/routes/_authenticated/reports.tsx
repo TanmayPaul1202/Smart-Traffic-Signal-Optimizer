@@ -12,7 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/_authenticated/reports")({
-  head: () => ({ meta: [{ title: "Reports – SmartJunction AI" }, { name: "description", content: "Performance summaries and CSV exports." }] }),
+  head: () => ({ meta: [{ title: "Reports – Smart Traffic Signal Optimizer" }, { name: "description", content: "Performance summaries and CSV exports." }] }),
   component: Reports,
 });
 
@@ -41,7 +41,7 @@ function Reports() {
       <div className="mb-6 flex flex-wrap gap-2">
         <Button
           disabled={!rows.length}
-          onClick={() => downloadCsv(`smartjunction-snapshots-${stamp}.csv`, rows.map((r) => ({ intersection: name(r.intersection_id), ...r })))}
+          onClick={() => downloadCsv(`smart-traffic-signal-optimizer-snapshots-${stamp}.csv`, rows.map((r) => ({ intersection: name(r.intersection_id), ...r })))}
         >
           <Download className="h-4 w-4" />Traffic snapshots CSV
         </Button>
@@ -49,7 +49,7 @@ function Reports() {
           variant="outline"
           disabled={!perInt.length}
           onClick={() =>
-            downloadCsv(`smartjunction-summary-${stamp}.csv`, perInt.map(({ i, s }) => ({
+            downloadCsv(`smart-traffic-signal-optimizer-summary-${stamp}.csv`, perInt.map(({ i, s }) => ({
               code: i.code, name: i.name, status: i.status,
               adaptive_avg_wait_s: s.adaptive.wait.toFixed(1), fixed_avg_wait_s: s.fixed.wait.toFixed(1),
               adaptive_efficiency_pct: s.adaptive.eff.toFixed(1), fixed_efficiency_pct: s.fixed.eff.toFixed(1),
@@ -60,7 +60,7 @@ function Reports() {
         >
           <Download className="h-4 w-4" />Performance summary CSV
         </Button>
-        <Button variant="outline" disabled={!ems.data?.length} onClick={() => downloadCsv(`smartjunction-emergencies-${stamp}.csv`, (ems.data ?? []).map((e) => ({ intersection: name(e.intersection_id), ...e })))}>
+        <Button variant="outline" disabled={!ems.data?.length} onClick={() => downloadCsv(`smart-traffic-signal-optimizer-emergencies-${stamp}.csv`, (ems.data ?? []).map((e) => ({ intersection: name(e.intersection_id), ...e })))}>
           <Download className="h-4 w-4" />Emergency requests CSV
         </Button>
         <Button
@@ -69,7 +69,7 @@ function Reports() {
             const { data, error } = await supabase.from("signal_events").select("*").order("created_at", { ascending: false }).limit(1000);
             if (error) { toast.error(error.message); return; }
             if (!data.length) { toast.info("No events recorded"); return; }
-            downloadCsv(`smartjunction-signal-events-${stamp}.csv`, data.map((e) => ({ intersection: name(e.intersection_id), ...e })));
+            downloadCsv(`smart-traffic-signal-optimizer-signal-events-${stamp}.csv`, data.map((e) => ({ intersection: name(e.intersection_id), ...e })));
           }}
         >
           <Download className="h-4 w-4" />Signal events CSV
