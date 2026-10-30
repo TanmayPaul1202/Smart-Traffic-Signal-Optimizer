@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      camera_detections: {
+        Row: {
+          created_at: string
+          detections: Json
+          id: string
+          image_path: string
+          lane_counts: Json
+          lanes: number
+          total: number
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          detections: Json
+          id?: string
+          image_path: string
+          lane_counts: Json
+          lanes: number
+          total: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          detections?: Json
+          id?: string
+          image_path?: string
+          lane_counts?: Json
+          lanes?: number
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       emergency_requests: {
         Row: {
           completed_at: string | null
