@@ -8,6 +8,8 @@ import { Panel, Empty, Stat } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { supabase } from "@/integrations/supabase/client";
+import { useAuth } from "@/hooks/use-auth";
 import { detectVehicles, type Detection } from "@/lib/detection.functions";
 
 export const Route = createFileRoute("/_authenticated/detection")({
@@ -48,6 +50,7 @@ function DetectionPage() {
   const [dets, setDets] = useState<Detection[] | null>(null);
   const [lanes, setLanes] = useState(3);
   const [busy, setBusy] = useState(false);
+  const { user } = useAuth();
 
   const onFile = async (f?: File) => {
     if (!f) return;
@@ -61,7 +64,10 @@ function DetectionPage() {
     setBusy(true);
     try {
       const r = await detect({ data: { image } });
-      if (r.ok) setDets(r.detections);
+      if (r.ok) {
+        setDets(r.detections);
+        if (user) await saveResult(user.id, image, lanes, r.detections);
+      }
       else toast.error(r.error);
     } catch (e) {
       toast.error((e as Error).message);
@@ -129,4 +135,15 @@ function DetectionPage() {
       </div>
     </>
   );
+}
+
+async function saveResult(uid: string, image: string, lanes: number, dets: Detection[]) {
+  const blob = await (await fetch(image)).blob();
+  const path = `${uid}/${Date.now()}.jpg`;
+  const up = await supabase.storage.from("camera-uploads").upload(path, blob, { contentType: "image/jpeg" });
+  if (up.error) return toast.error("Could not save photo: " + up.error.message);
+  const lane_counts = Array.from({ length: lanes }, (_, l) => dets.filter((d) => laneOf(d, lanes) === l).length);
+  const { error } = await supabase.from("camera_detections").insert({ user_id: uid, image_path: path, lanes, total: dets.length, lane_counts, detections: dets as never });
+  if (error) toast.error("Could not save result: " + error.message);
+  else toast.success("Saved to camera dashboard");
 }
