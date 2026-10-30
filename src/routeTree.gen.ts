@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authenticated/analytics'
+import { Route as AuthenticatedCameraDashboardRouteImport } from './routes/_authenticated/camera-dashboard'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedDetectionRouteImport } from './routes/_authenticated/detection'
 import { Route as AuthenticatedEmergencyRouteImport } from './routes/_authenticated/emergency'
@@ -41,6 +42,12 @@ const AuthenticatedAnalyticsRoute = AuthenticatedAnalyticsRouteImport.update({
   path: '/analytics',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedCameraDashboardRoute =
+  AuthenticatedCameraDashboardRouteImport.update({
+    id: '/camera-dashboard',
+    path: '/camera-dashboard',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -88,6 +95,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/camera-dashboard': typeof AuthenticatedCameraDashboardRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/detection': typeof AuthenticatedDetectionRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
@@ -101,6 +109,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/analytics': typeof AuthenticatedAnalyticsRoute
+  '/camera-dashboard': typeof AuthenticatedCameraDashboardRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/detection': typeof AuthenticatedDetectionRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
@@ -116,6 +125,7 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/_authenticated/analytics': typeof AuthenticatedAnalyticsRoute
+  '/_authenticated/camera-dashboard': typeof AuthenticatedCameraDashboardRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/detection': typeof AuthenticatedDetectionRoute
   '/_authenticated/emergency': typeof AuthenticatedEmergencyRoute
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/analytics'
+    | '/camera-dashboard'
     | '/dashboard'
     | '/detection'
     | '/emergency'
@@ -144,6 +155,7 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/analytics'
+    | '/camera-dashboard'
     | '/dashboard'
     | '/detection'
     | '/emergency'
@@ -158,6 +170,7 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/_authenticated/analytics'
+    | '/_authenticated/camera-dashboard'
     | '/_authenticated/dashboard'
     | '/_authenticated/detection'
     | '/_authenticated/emergency'
@@ -202,6 +215,13 @@ declare module '@tanstack/react-router' {
       path: '/analytics'
       fullPath: '/analytics'
       preLoaderRoute: typeof AuthenticatedAnalyticsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/camera-dashboard': {
+      id: '/_authenticated/camera-dashboard'
+      path: '/camera-dashboard'
+      fullPath: '/camera-dashboard'
+      preLoaderRoute: typeof AuthenticatedCameraDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/dashboard': {
@@ -265,6 +285,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAnalyticsRoute: typeof AuthenticatedAnalyticsRoute
+  AuthenticatedCameraDashboardRoute: typeof AuthenticatedCameraDashboardRoute
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedDetectionRoute: typeof AuthenticatedDetectionRoute
   AuthenticatedEmergencyRoute: typeof AuthenticatedEmergencyRoute
@@ -277,6 +298,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAnalyticsRoute: AuthenticatedAnalyticsRoute,
+  AuthenticatedCameraDashboardRoute: AuthenticatedCameraDashboardRoute,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedDetectionRoute: AuthenticatedDetectionRoute,
   AuthenticatedEmergencyRoute: AuthenticatedEmergencyRoute,
