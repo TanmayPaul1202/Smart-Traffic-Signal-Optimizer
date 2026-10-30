@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 const NAV: { to: string; label: string; icon: typeof LayoutDashboard; roles?: AppRole[] }[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { to: "/detection", label: "AI Detection", icon: ScanEye, roles: ["admin", "engineer", "traffic_police"] },
+  { to: "/camera-dashboard", label: "Camera Dashboard", icon: ScanEye },
   { to: "/simulator", label: "Live Simulator", icon: TrafficCone },
   { to: "/optimizer", label: "Signal Optimizer", icon: Gauge, roles: ["admin", "engineer"] },
   { to: "/emergency", label: "Emergency Priority", icon: Siren },
