@@ -25,7 +25,7 @@ function Queue({ n, vertical, reverse }: { n: number; vertical: boolean; reverse
 }
 
 export function IntersectionView({ state, emergencyDir }: { state: SimState; emergencyDir?: Direction | null | undefined }) {
-  const L = (d: Direction) => lightFor(state, d);
+  const L = (d: Direction) => { const l = lightFor(state, d); return l === "allred" ? "red" : l; };
   const tag = (d: Direction) => (
     <div className={cn("rounded-md bg-card/95 px-2 py-1 text-center text-[11px] font-semibold shadow-card", emergencyDir === d && "ring-2 ring-destructive")}>
       <div className="uppercase text-muted-foreground">{d}</div>
