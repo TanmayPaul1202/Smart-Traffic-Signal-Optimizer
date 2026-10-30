@@ -103,7 +103,7 @@ function AuthPage() {
       <div className="relative hidden flex-col justify-between overflow-hidden border-r border-blue-100 bg-gradient-to-br from-blue-50 via-white to-cyan-50 p-10 text-sidebar-foreground lg:flex xl:p-14">
         <div className="absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(54,117,190,.07) 1px, transparent 1px),linear-gradient(90deg,rgba(54,117,190,.07) 1px,transparent 1px)", backgroundSize: "48px 48px", maskImage: "linear-gradient(to bottom,black,transparent 80%)" }} />
         <div className="absolute -right-40 top-16 h-[520px] w-[520px] rounded-full border border-cyan-400/20 shadow-[0_0_120px_rgba(14,165,233,.12)]" />
-        <div className="relative flex items-center gap-3 font-semibold tracking-tight text-sidebar-accent-foreground">
+          <div className="relative flex items-center gap-3 font-semibold tracking-tight text-sidebar-accent-foreground">
           <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/15 ring-1 ring-primary/30"><TrafficCone className="h-5 w-5 text-sidebar-primary" /></span><span className="max-w-[230px] leading-tight">Smart Traffic Signal Optimizer</span>
         </div>
         <div className="relative space-y-8">
@@ -133,7 +133,7 @@ function AuthPage() {
           <div className="mb-8 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/20"><TrafficCone className="h-5 w-5" /></span>
-              <div><p className="max-w-[190px] text-xs font-semibold leading-tight tracking-tight text-slate-900">Smart Traffic Signal Optimizer</p><p className="mt-1 text-[9px] font-semibold uppercase tracking-[.18em] text-slate-400">Mobility intelligence</p></div>
+              <div><p className="max-w-[190px] text-xs font-semibold leading-tight tracking-tight text-slate-900">Smart Traffic Signal Optimizer</p><p className="mt-1 text-[8px] font-semibold uppercase tracking-[.12em] text-slate-400">Intelligent Adaptive Traffic Management System</p></div>
             </div>
             <div className="flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-medium text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/> Secure</div>
           </div>

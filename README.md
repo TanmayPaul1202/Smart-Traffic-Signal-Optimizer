@@ -2,9 +2,6 @@
 
 A web-based traffic operations command center for monitoring intersections, simulating signal behavior, and coordinating emergency vehicle priority. The app is designed as a demonstration and training tool.
 
-**Live app:** [smart-junction-retrofit-kit.lovable.app](https://smart-junction-retrofit-kit.lovable.app)  
-**Lovable project:** [Open in Lovable](https://lovable.dev/projects/6e73657f-3f28-4eab-beaf-3a01b65e1690)
-
 ## ✨ What’s included
 
 - **Command dashboard** with intersection status, traffic snapshots, and simulation controls.
@@ -40,7 +37,7 @@ Open the local URL printed by Vite.
 
 ### Backend configuration
 
-The deployed app uses its connected Lovable Cloud backend. For a standalone local setup, configure a Supabase project and provide its URL and publishable key to the app:
+The deployed app uses its configured hosted backend. For a standalone local setup, configure a Supabase project and provide its URL and publishable key to the app:
 
 ```env
 VITE_SUPABASE_URL=https://your-project.supabase.co
@@ -51,7 +48,9 @@ SUPABASE_PUBLISHABLE_KEY=your-publishable-key
 
 Place these values in a local `.env.local` file. Do not commit credentials. The schema and initial intersection and traffic data are defined in `drizzle/migrations`.
 
-For immediate email/password signup in a local Supabase stack, `supabase/config.toml` has email confirmations disabled. Hosted Lovable Cloud authentication settings are managed in Lovable under **More → Users → Settings → Email**.
+Image-based vehicle detection also requires the server-side `LOVABLE_API_KEY` environment variable for the configured AI gateway. Do not expose this key in client-side code or commit it.
+
+For immediate email/password signup in a local Supabase stack, `supabase/config.toml` has email confirmations disabled. Configure authentication providers and redirect URLs in the backend used by your deployment.
 
 ## 📦 Useful commands
 
@@ -63,6 +62,6 @@ npm run lint      # Run ESLint
 npm test          # Run the test suite
 ```
 
-## 🤝 Development with Lovable
+## 🤝 Development workflow
 
-This project is connected to [Lovable](https://lovable.dev). Changes made in the Lovable editor sync with the connected Git branch. Keep that branch in a working state so the project remains usable in both environments.
+The repository is connected to a hosted editor through Git. Keep the connected branch in a working state so changes remain usable in both environments.

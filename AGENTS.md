@@ -1,10 +1,7 @@
-<!-- LOVABLE:BEGIN -->
 > [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
+> This project is connected to a hosted editor through Git synchronization. Avoid
+> rewriting published history — force pushing, or rebasing, amending, or squashing
+> commits that are already pushed — because it can break the connected project history.
 >
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
-<!-- LOVABLE:END -->
+> Commits pushed to the connected branch sync back to the hosted project, so keep
+> the branch in a working state.

@@ -66,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mb-9 flex items-center justify-between px-2 pt-1">
           <div className="flex items-center gap-3 font-semibold tracking-tight text-sidebar-accent-foreground">
             <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/15 ring-1 ring-primary/30"><TrafficCone className="h-5 w-5 text-sidebar-primary" /></span>
-            <span className="min-w-0 text-[13px] leading-tight">Smart Traffic Signal Optimizer<span className="mt-1 block text-[9px] font-medium uppercase tracking-[.18em] text-muted-foreground">Mobility intelligence</span></span>
+            <span className="min-w-0 text-[13px] leading-tight">Smart Traffic Signal Optimizer<span className="mt-1 block text-[8px] font-medium uppercase tracking-[.12em] text-muted-foreground">Intelligent Adaptive Traffic Management System</span></span>
           </div>
           <button className="text-sidebar-foreground lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
             <X className="h-5 w-5" />
