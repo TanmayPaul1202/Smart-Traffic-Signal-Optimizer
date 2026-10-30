@@ -69,7 +69,7 @@ function Detail() {
             <div className="grid grid-cols-4 gap-3">
               {DIRECTIONS.map((d) => {
                 const l = isLive ? lightFor(sim.state, d) : "red";
-                const cls = { green: "bg-signal-green", amber: "bg-signal-amber", red: "bg-signal-red" }[l];
+                const cls = ({ green: "bg-signal-green", amber: "bg-signal-amber", red: "bg-signal-red" } as Record<string, string>)[l];
                 return (
                   <div key={d} className="rounded-lg border p-3 text-center">
                     <span className={`mx-auto block h-4 w-4 rounded-full ${isLive ? cls : "bg-signal-off"}`} />

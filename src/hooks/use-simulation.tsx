@@ -64,7 +64,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   const [running, setRunning] = useState(true);
   const [speed, setSpeed] = useState(1);
   const [preset, setPreset] = useState("Morning peak (N-S heavy)");
-  const rates = DEMAND_PRESETS[preset];
+  const rates = (DEMAND_PRESETS[preset] ?? DEMAND_PRESETS["Off-peak"])!;
   const stateRef = useRef(state);
   stateRef.current = state;
   const lastRecorded = useRef(0);

@@ -18,7 +18,7 @@ export const Route = createFileRoute("/_authenticated/simulator")({
 export function IntersectionPicker() {
   const { intersections, intersection, selectIntersection } = useSimulation();
   return (
-    <Select value={intersection?.id} onValueChange={selectIntersection}>
+    <Select value={intersection?.id ?? ""} onValueChange={selectIntersection}>
       <SelectTrigger className="w-64"><SelectValue placeholder="Select intersection" /></SelectTrigger>
       <SelectContent>
         {intersections.map((i) => (
@@ -101,7 +101,7 @@ function SimulatorPage() {
                 <div className="grid grid-cols-4 gap-2">
                   {DIRECTIONS.map((d) => (
                     <Button key={d} size="sm" variant="secondary" className="capitalize" onClick={() => sim.addVehicles(d, 5)}>
-                      <Plus className="h-3 w-3" />{d[0].toUpperCase()}
+                      <Plus className="h-3 w-3" />{d[0]!.toUpperCase()}
                     </Button>
                   ))}
                 </div>
