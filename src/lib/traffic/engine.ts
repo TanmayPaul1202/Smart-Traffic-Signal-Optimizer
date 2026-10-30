@@ -45,7 +45,7 @@ export interface SimState {
   fuelL: number;
   byClass: Record<VehicleClass, number>;
   emergency: EmergencyState | null;
-  log: { t: number; type: string; detail: string; direction?: Direction }[];
+  log: { t: number; type: string; detail: string; direction?: Direction | undefined }[];
   seed: number;
 }
 
@@ -234,7 +234,7 @@ export function step(prev: SimState, cfg: SignalConfig, arrivalRates: Record<Dir
 
 export function lightFor(s: SimState, d: Direction): LightState | "red" {
   if (phaseOf(d) !== s.phase) return "red";
-  return s.light === "allred" ? "red" : s.light;
+  return s.light === "allred" ? "red" : (s.light as "green" | "amber");
 }
 
 export interface Metrics {

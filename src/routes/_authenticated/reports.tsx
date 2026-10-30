@@ -67,8 +67,8 @@ function Reports() {
           variant="outline"
           onClick={async () => {
             const { data, error } = await supabase.from("signal_events").select("*").order("created_at", { ascending: false }).limit(1000);
-            if (error) return toast.error(error.message);
-            if (!data.length) return toast.info("No events recorded");
+            if (error) { toast.error(error.message); return; }
+            if (!data.length) { toast.info("No events recorded"); return; }
             downloadCsv(`smartjunction-signal-events-${stamp}.csv`, data.map((e) => ({ intersection: name(e.intersection_id), ...e })));
           }}
         >

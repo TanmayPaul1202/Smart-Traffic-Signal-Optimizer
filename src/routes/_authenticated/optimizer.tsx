@@ -54,7 +54,7 @@ function OptimizerPage() {
             ].map(([label, v, set, lo, hi]) => (
               <div key={label as string} className="space-y-2">
                 <div className="flex justify-between text-sm"><Label>{label as string}</Label><span className="num text-muted-foreground">{v as number}</span></div>
-                <Slider min={lo as number} max={hi as number} step={1} value={[v as number]} onValueChange={([n]) => (set as (n: number) => void)(n)} />
+                <Slider min={lo as number} max={hi as number} step={1} value={[v as number]} onValueChange={([n]) => (set as (n: number) => void)(n ?? 0)} />
               </div>
             ))}
             <p className="text-xs text-muted-foreground">
