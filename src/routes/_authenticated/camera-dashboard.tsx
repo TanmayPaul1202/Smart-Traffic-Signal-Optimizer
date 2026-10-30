@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Pause, Play } from "lucide-react";
 import { PageHeader } from "@/components/app-shell";
 import { Panel, Stat, Loading, Empty, ErrorState, fmt } from "@/components/kit";
@@ -26,23 +26,34 @@ export const Route = createFileRoute("/_authenticated/camera-dashboard")({
   component: CameraDashboard,
 });
 
-type Row = { id: string; user_id: string; image_path: string; lanes: number; total: number; lane_counts: number[]; created_at: string; url: string | null };
+type Row = { id: string; user_id: string; image_path: string; lanes: number; total: number; lane_counts: number[]; source: "image" | "video" | "webcam"; model: string; density: "low" | "moderate" | "high"; created_at: string; url: string | null };
 
 function CameraDashboard() {
   const { user, can } = useAuth();
   const sim = useSimulation();
+  const queryClient = useQueryClient();
   const [sel, setSel] = useState<string | null>(null);
   const q = useQuery({
     queryKey: ["camera_detections", user?.id],
     enabled: !!user,
     queryFn: async (): Promise<Row[]> => {
-      const { data, error } = await supabase.from("camera_detections").select("id,user_id,image_path,lanes,total,lane_counts,created_at").order("created_at", { ascending: false }).limit(30);
+      const { data, error } = await supabase.from("camera_detections").select("id,user_id,image_path,lanes,total,lane_counts,source,model,density,created_at").order("created_at", { ascending: false }).limit(30);
       if (error) throw error;
       const paths = (data ?? []).map((r) => r.image_path);
       const signed = paths.length ? (await supabase.storage.from("camera-uploads").createSignedUrls(paths, 3600)).data ?? [] : [];
       return (data ?? []).map((r) => ({ ...r, lane_counts: r.lane_counts as number[], url: signed.find((s) => s.path === r.image_path)?.signedUrl ?? null }));
     },
   });
+  useEffect(() => {
+    if (!user) return;
+    const channel = supabase
+      .channel(`camera-detections-${user.id}`)
+      .on("postgres_changes", { event: "*", schema: "public", table: "camera_detections" }, () => {
+        void queryClient.invalidateQueries({ queryKey: ["camera_detections", user.id] });
+      })
+      .subscribe();
+    return () => { void supabase.removeChannel(channel); };
+  }, [user, queryClient]);
   const rows = q.data ?? [];
   const cur = rows.find((r) => r.id === sel) ?? rows[0];
   const m = metrics(sim.state);
@@ -69,7 +80,7 @@ function CameraDashboard() {
         <Stat label="Simulator avg wait" value={`${fmt(m.avgWait ?? 0, 1)}s`} />
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
-        <Panel title="Camera photo & AI counts" subtitle={cur ? new Date(cur.created_at).toLocaleString() : ""}>
+        <Panel title="Detection result" subtitle={cur ? `${new Date(cur.created_at).toLocaleString()} · ${cur.source} · ${cur.model} · ${cur.density} density estimate` : "Persisted YOLO/OpenCV results update live."}>
           {q.isLoading ? <Loading /> : q.error ? <ErrorState error={q.error} /> : !cur ? (
             <Empty label="No photos uploaded yet"><Button asChild variant="outline"><Link to="/detection">Upload a photo</Link></Button></Empty>
           ) : (

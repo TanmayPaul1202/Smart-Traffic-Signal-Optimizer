@@ -2,12 +2,13 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 
-export type AppRole = "admin" | "traffic_police" | "ambulance" | "engineer";
+export type AppRole = "admin" | "traffic_police" | "ambulance" | "engineer" | "viewer";
 export const ROLE_LABEL: Record<AppRole, string> = {
   admin: "Administrator",
   traffic_police: "Traffic Police",
   ambulance: "Ambulance",
   engineer: "Municipal Engineer",
+  viewer: "Read-only Viewer",
 };
 
 interface AuthCtx {
@@ -46,7 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       .eq("user_id", uid)
       .then(({ data }) => {
         const roles = (data ?? []).map((r) => r.role as AppRole);
-        const order: AppRole[] = ["admin", "engineer", "traffic_police", "ambulance"];
+        const order: AppRole[] = ["admin", "engineer", "traffic_police", "ambulance", "viewer"];
         setRole(order.find((r) => roles.includes(r)) ?? null);
       });
   }, [session?.user.id]);

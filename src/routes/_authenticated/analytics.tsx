@@ -15,10 +15,8 @@ export const Route = createFileRoute("/_authenticated/analytics")({
 
 const SOURCES = [
   { v: "all", l: "All sources" },
-  { v: "seed", l: "Seeded demo" },
   { v: "simulation", l: "Simulation" },
-  { v: "ai_detection", l: "AI detection" },
-  { v: "demo_detection", l: "Demo detection" },
+  { v: "ai_detection", l: "YOLO/OpenCV observations" },
 ];
 
 function Analytics() {

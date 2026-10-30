@@ -32,8 +32,9 @@ interface SimCtx {
   setPreset: (p: string) => void;
   rates: Record<Direction, number>;
   addVehicles: (d: Direction, n: number) => void;
+  applyDetectionCounts: (d: Direction, counts: Record<"car" | "motorcycle" | "bus" | "truck", number>) => Promise<void>;
   reset: () => void;
-  recordSnapshot: () => Promise<void>;
+  recordSnapshot: () => Promise<boolean>;
 }
 const Ctx = createContext<SimCtx | null>(null);
 
@@ -100,7 +101,10 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
   );
 
   const recordSnapshot = useCallback(async () => {
-    if (!user || !intersection) return;
+    if (!user || !intersection) {
+      toast.error("Sign in and select an intersection before recording a snapshot.");
+      return false;
+    }
     const s = stateRef.current;
     const m = metrics(s);
     const { error } = await supabase.from("traffic_snapshots").insert({
@@ -119,8 +123,12 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
       est_co2_kg: Number(m.co2Kg.toFixed(3)),
       created_by: user.id,
     });
-    if (error) toast.error(`Snapshot not saved: ${error.message}`);
-    else qc.invalidateQueries({ queryKey: ["snapshots"] });
+    if (error) {
+      toast.error(`Snapshot not saved: ${error.message}`);
+      return false;
+    }
+    qc.invalidateQueries({ queryKey: ["snapshots"] });
+    return true;
   }, [user, intersection, mode, qc]);
 
   // Tick loop
@@ -156,7 +164,15 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
         .from("emergency_requests")
         .update({ status: "completed", completed_at: new Date().toISOString() })
         .eq("id", id)
-        .then(() => {
+        .eq("status", "active")
+        .select("id")
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (error) {
+            toast.error("Could not complete emergency request: " + error.message);
+            return;
+          }
+          if (!data) return; // It may have been cancelled or handled in another session.
           qc.invalidateQueries({ queryKey: ["emergencies"] });
           logEvent("emergency_cleared", "Emergency corridor released; normal operation resumed");
           toast.success("Emergency passage complete — signals restored");
@@ -166,7 +182,9 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
 
   // Realtime: pick up pending emergency requests for the active intersection
   const processPending = useCallback(async () => {
-    if (!intersection || !user || !can("admin", "traffic_police", "engineer", "ambulance")) return;
+    // Ambulance users can submit requests, but only authorized controllers may
+    // claim a request and control the simulated signals.
+    if (!intersection || !user || !can("admin", "traffic_police", "engineer")) return;
     if (stateRef.current.emergency) return;
     const { data } = await supabase
       .from("emergency_requests")
@@ -194,7 +212,12 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     processPending();
     const ch = supabase
       .channel(`emergency-${Math.random().toString(36).slice(2)}`)
-      .on("postgres_changes", { event: "*", schema: "public", table: "emergency_requests" }, () => {
+      .on("postgres_changes", { event: "*", schema: "public", table: "emergency_requests" }, (payload) => {
+        const changed = payload.new as { id?: string; status?: string };
+        if (changed.status === "cancelled" && changed.id && stateRef.current.emergency?.id === changed.id) {
+          setState((current) => current.emergency?.id === changed.id ? { ...current, emergency: null } : current);
+          toast.info("Emergency request cancelled; the simulated controller will finish its safe signal transition.");
+        }
         qc.invalidateQueries({ queryKey: ["emergencies"] });
         processPending();
       })
@@ -206,6 +229,48 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
 
   const addVehicles = (d: Direction, n: number) =>
     setState((s) => ({ ...s, queues: { ...s.queues, [d]: s.queues[d] + n }, arrived: s.arrived + n, byClass: { ...s.byClass, car: s.byClass.car + n } }));
+
+  const applyDetectionCounts = useCallback(async (d: Direction, counts: Record<"car" | "motorcycle" | "bus" | "truck", number>) => {
+    const observed = Object.values(counts).reduce((total, count) => total + count, 0);
+    if (!observed) return;
+    if (!user || !intersection) throw new Error("Select an online intersection and sign in before applying a detection result");
+    const current = stateRef.current;
+    const queues = { ...current.queues, [d]: current.queues[d] + observed };
+    const nextState = { ...current, queues, arrived: current.arrived + observed };
+    const resultMetrics = metrics(nextState);
+    const { error } = await supabase.from("traffic_snapshots").insert({
+      intersection_id: intersection.id,
+      mode,
+      source: "ai_detection",
+      vehicles_total: observed,
+      queue_north: queues.north,
+      queue_south: queues.south,
+      queue_east: queues.east,
+      queue_west: queues.west,
+      avg_wait_s: Number(resultMetrics.avgWait.toFixed(1)),
+      throughput: current.departed,
+      efficiency: Number(resultMetrics.efficiency.toFixed(1)),
+      est_fuel_l: Number(resultMetrics.fuelL.toFixed(3)),
+      est_co2_kg: Number(resultMetrics.co2Kg.toFixed(3)),
+      created_by: user.id,
+    });
+    if (error) throw error;
+    setState((s) => ({
+      ...s,
+      queues: { ...s.queues, [d]: s.queues[d] + observed },
+      arrived: s.arrived + observed,
+      byClass: {
+        ...s.byClass,
+        car: s.byClass.car + counts.car,
+        motorcycle: s.byClass.motorcycle + counts.motorcycle,
+        bus: s.byClass.bus + counts.bus,
+        truck: s.byClass.truck + counts.truck,
+      },
+      log: [...s.log, { t: s.t, type: "vision_observation", detail: `${observed} observed vehicles added to simulated ${d} queue`, direction: d }].slice(-200),
+    }));
+    await logEvent("vision_observation", `${observed} YOLO/OpenCV detections added to simulated ${d} approach`, d);
+    await qc.invalidateQueries({ queryKey: ["snapshots"] });
+  }, [user, intersection, mode, logEvent, qc]);
 
   const value: SimCtx = {
     intersection,
@@ -223,6 +288,7 @@ export function SimulationProvider({ children }: { children: ReactNode }) {
     setPreset,
     rates,
     addVehicles,
+    applyDetectionCounts,
     reset,
     recordSnapshot,
   };

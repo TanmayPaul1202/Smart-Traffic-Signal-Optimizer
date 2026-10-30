@@ -17,31 +17,40 @@ export type Database = {
       camera_detections: {
         Row: {
           created_at: string
+          density: "low" | "moderate" | "high"
           detections: Json
           id: string
           image_path: string
           lane_counts: Json
           lanes: number
+          model: string
+          source: "image" | "video" | "webcam"
           total: number
           user_id: string
         }
         Insert: {
           created_at?: string
+          density?: "low" | "moderate" | "high"
           detections: Json
           id?: string
           image_path: string
           lane_counts: Json
           lanes: number
+          model?: string
+          source?: "image" | "video" | "webcam"
           total: number
           user_id: string
         }
         Update: {
           created_at?: string
+          density?: "low" | "moderate" | "high"
           detections?: Json
           id?: string
           image_path?: string
           lane_counts?: Json
           lanes?: number
+          model?: string
+          source?: "image" | "video" | "webcam"
           total?: number
           user_id?: string
         }
@@ -307,7 +316,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "traffic_police" | "ambulance" | "engineer"
+      app_role: "admin" | "traffic_police" | "ambulance" | "engineer" | "viewer"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -435,7 +444,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "traffic_police", "ambulance", "engineer"],
+      app_role: ["admin", "traffic_police", "ambulance", "engineer", "viewer"],
     },
   },
 } as const

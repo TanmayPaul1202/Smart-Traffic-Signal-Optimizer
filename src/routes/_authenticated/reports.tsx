@@ -30,7 +30,7 @@ function Reports() {
     <>
       <PageHeader
         title="Reports"
-        description="Summaries from recorded snapshots. Every row carries its data source (seed, simulation, AI or demo detection)."
+        description="Summaries from persisted simulation snapshots and YOLO/OpenCV observations. Estimated fuel and CO₂ are clearly labeled."
         actions={
           <Select value={hours} onValueChange={setHours}>
             <SelectTrigger className="w-36"><SelectValue /></SelectTrigger>

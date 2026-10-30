@@ -1,11 +1,19 @@
-// The project preset configures TanStack Start, React, Tailwind, path aliases,
-// server output, and development tooling. Add only project-specific overrides here.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import tailwindcss from "@tailwindcss/vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import react from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
+import tsconfigPaths from "vite-tsconfig-paths";
+import { defineConfig } from "vite";
 
 export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+  plugins: [
+    tailwindcss(),
+    tsconfigPaths({ projects: ["./tsconfig.json"] }),
+    tanstackStart({
+      // Keep TanStack Start's server entry at src/server.ts (the SSR error wrapper).
+      server: { entry: "server" },
+    }),
+    nitro({ defaultPreset: "cloudflare-module" }),
+    react(),
+  ],
 });

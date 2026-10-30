@@ -60,9 +60,7 @@ export function ErrorState({ error }: { error: unknown }) {
 export function SourceBadge({ source }: { source: string }) {
   const map: Record<string, { label: string; cls: string }> = {
     simulation: { label: "Simulated", cls: "bg-accent text-accent-foreground" },
-    seed: { label: "Seeded demo", cls: "bg-muted text-muted-foreground" },
-    ai_detection: { label: "AI detection", cls: "bg-success/15 text-success" },
-    demo_detection: { label: "Demo detection", cls: "bg-warning/20 text-warning-foreground" },
+    ai_detection: { label: "YOLO/OpenCV input", cls: "bg-success/15 text-success" },
   };
   const m = map[source] ?? { label: source, cls: "bg-muted text-muted-foreground" };
   return <Badge variant="outline" className={cn("border-0", m.cls)}>{m.label}</Badge>;

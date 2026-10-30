@@ -5,6 +5,14 @@ const cfg: SignalConfig = { mode: "adaptive", minGreen: 10, maxGreen: 60, fixedG
 const rates = { north: 0.3, south: 0.25, east: 0.1, west: 0.1 };
 
 describe("adaptive optimizer", () => {
+  it("starts without fabricated vehicles", () => {
+    const state = createState(cfg);
+    expect(state.queues).toEqual({ north: 0, south: 0, east: 0, west: 0 });
+    expect(state.arrived).toBe(0);
+  });
+  it("reports zero efficiency before any vehicles arrive", () => {
+    expect(compareModes(cfg, { north: 0, south: 0, east: 0, west: 0 }, 60).adaptive.efficiency).toBe(0);
+  });
   it("never allocates less than min green", () => {
     expect(allocateGreen(cfg, { north: 0, south: 0, east: 0, west: 0 }, "NS")).toBe(10);
   });

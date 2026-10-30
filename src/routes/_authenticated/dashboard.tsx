@@ -44,7 +44,7 @@ function Dashboard() {
 
   return (
     <>
-      <PageHeader title="Command Center" description="Last 24 hours of recorded data (seeded demo + simulation). All figures are simulated or estimated." actions={<SourceBadge source="simulation" />} />
+      <PageHeader title="Command Center" description="Persisted simulation and YOLO/OpenCV observation data. Signal behavior is simulated; fuel and CO₂ are estimates." actions={<SourceBadge source="simulation" />} />
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
         <Stat label="Intersections" value={ints.data?.length ?? 0} icon={<MapPin className="h-4 w-4" />} />
         <Stat label="Active signals" value={active * 4} hint={`${active} online junctions × 4`} icon={<Signal className="h-4 w-4" />} tone="success" />

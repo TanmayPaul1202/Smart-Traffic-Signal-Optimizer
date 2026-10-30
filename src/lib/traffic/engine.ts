@@ -80,7 +80,7 @@ export function mulberry32(seed: number) {
 }
 
 export function createState(cfg: SignalConfig, seed = 42, initialQueues?: Partial<Record<Direction, number>>): SimState {
-  const queues = { north: 6, south: 4, east: 3, west: 2, ...initialQueues };
+  const queues = { north: 0, south: 0, east: 0, west: 0, ...initialQueues };
   const s: SimState = {
     t: 0,
     phase: "NS",
@@ -254,7 +254,7 @@ export function metrics(s: SimState): Metrics {
     vehiclesTotal: s.arrived,
     avgWait: served > 0 ? s.waitVehSeconds / served : 0,
     throughput: s.departed,
-    efficiency: s.arrived > 0 ? Math.min(100, (s.departed / s.arrived) * 100) : 100,
+    efficiency: s.arrived > 0 ? Math.min(100, (s.departed / s.arrived) * 100) : 0,
     queueTotal,
     fuelL: s.fuelL,
     co2Kg: s.fuelL * CO2_KG_PER_L,

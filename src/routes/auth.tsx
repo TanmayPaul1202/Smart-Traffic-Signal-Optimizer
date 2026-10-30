@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -32,7 +31,6 @@ function AuthPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [name, setName] = useState("");
-  const [role, setRole] = useState("engineer");
 
   useEffect(() => {
     if (session) navigate({ to: "/dashboard" });
@@ -71,7 +69,7 @@ function AuthPage() {
       const { data, error } = await supabase.auth.signUp({
         email: email.trim(),
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: fullName, requested_role: role } },
+        options: { emailRedirectTo: `${window.location.origin}/auth`, data: { full_name: fullName } },
       });
       if (error) throw error;
       if (data.session) {
@@ -159,18 +157,7 @@ function AuthPage() {
                 <div className="space-y-2"><Label htmlFor="signup-name" className="text-xs font-semibold text-slate-700">Full name</Label><Input id="signup-name" name="name" autoComplete="name" className="h-11 rounded-xl border-slate-200 bg-white/80 px-4" placeholder="Your full name" required value={name} onChange={(e) => setName(e.target.value)} /></div>
                 <div className="space-y-2"><Label htmlFor="signup-email" className="text-xs font-semibold text-slate-700">Work email</Label><Input id="signup-email" name="email" autoComplete="email" className="h-11 rounded-xl border-slate-200 bg-white/80 px-4" type="email" placeholder="you@organization.gov" required value={email} onChange={(e) => setEmail(e.target.value)} /></div>
                 <div className="space-y-2"><Label htmlFor="signup-password" className="text-xs font-semibold text-slate-700">Password</Label><div className="relative"><Input id="signup-password" name="new-password" autoComplete="new-password" className="h-11 rounded-xl border-slate-200 bg-white/80 px-4 pr-12" type={showPassword ? "text" : "password"} placeholder="At least 8 characters" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} /><button type="button" className="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-slate-500 hover:text-slate-800" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}><span className="sr-only">{showPassword ? "Hide password" : "Show password"}</span>{showPassword ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}</button></div></div>
-                <div className="space-y-1">
-                  <Label>Role</Label>
-                  <Select value={role} onValueChange={setRole}>
-                    <SelectTrigger><SelectValue /></SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="engineer">Municipal Engineer</SelectItem>
-                      <SelectItem value="traffic_police">Traffic Police</SelectItem>
-                      <SelectItem value="ambulance">Ambulance / Fire responder</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <p className="text-xs text-slate-500">The first account becomes Administrator. This role applies to later accounts.</p>
-                </div>
+                <p className="text-xs text-slate-500">The first account becomes Administrator. Later accounts get read-only access; a project administrator can grant operational roles.</p>
                 <Button type="submit" className="h-12 w-full rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 font-semibold shadow-lg shadow-blue-600/20 hover:from-blue-700 hover:to-blue-600" disabled={busy}>{busy && <Loader2 className="h-4 w-4 animate-spin" />}{busy ? "Creating account…" : "Create operator account"}</Button>
               </form>
             </TabsContent>

@@ -15,6 +15,41 @@
       "when": 1793338029356,
       "tag": "0001_camera_detections",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793340000000,
+      "tag": "0002_detection_metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793340001000,
+      "tag": "0003_remove_seeded_metrics",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793340002000,
+      "tag": "0004_secure_roles_and_emergency_transitions",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793340003000,
+      "tag": "0005_add_viewer_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793340004000,
+      "tag": "0006_default_signups_to_viewer",
+      "breakpoints": true
     }
   ]
 }

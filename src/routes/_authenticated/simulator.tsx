@@ -50,8 +50,7 @@ function SimulatorPage() {
             <Button variant="outline" onClick={sim.reset}><RotateCcw className="h-4 w-4" />Reset</Button>
             <Button
               onClick={async () => {
-                await sim.recordSnapshot();
-                toast.success("Snapshot recorded");
+                if (await sim.recordSnapshot()) toast.success("Snapshot recorded");
               }}
             >
               <Save className="h-4 w-4" />Record snapshot
