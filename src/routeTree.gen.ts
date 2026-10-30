@@ -16,7 +16,10 @@ import { Route as AuthenticatedAnalyticsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedEmergencyRouteImport } from './routes/_authenticated/emergency'
 import { Route as AuthenticatedOptimizerRouteImport } from './routes/_authenticated/optimizer'
+import { Route as AuthenticatedReportsRouteImport } from './routes/_authenticated/reports'
 import { Route as AuthenticatedSimulatorRouteImport } from './routes/_authenticated/simulator'
+import { Route as AuthenticatedIntersectionsIndexRouteImport } from './routes/_authenticated/intersections.index'
+import { Route as AuthenticatedIntersectionsIdRouteImport } from './routes/_authenticated/intersections.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,11 +55,28 @@ const AuthenticatedOptimizerRoute = AuthenticatedOptimizerRouteImport.update({
   path: '/optimizer',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedReportsRoute = AuthenticatedReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedSimulatorRoute = AuthenticatedSimulatorRouteImport.update({
   id: '/simulator',
   path: '/simulator',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedIntersectionsIndexRoute =
+  AuthenticatedIntersectionsIndexRouteImport.update({
+    id: '/intersections/',
+    path: '/intersections/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedIntersectionsIdRoute =
+  AuthenticatedIntersectionsIdRouteImport.update({
+    id: '/intersections/$id',
+    path: '/intersections/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -65,7 +85,10 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
   '/optimizer': typeof AuthenticatedOptimizerRoute
+  '/reports': typeof AuthenticatedReportsRoute
   '/simulator': typeof AuthenticatedSimulatorRoute
+  '/intersections/$id': typeof AuthenticatedIntersectionsIdRoute
+  '/intersections/': typeof AuthenticatedIntersectionsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -74,7 +97,10 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/emergency': typeof AuthenticatedEmergencyRoute
   '/optimizer': typeof AuthenticatedOptimizerRoute
+  '/reports': typeof AuthenticatedReportsRoute
   '/simulator': typeof AuthenticatedSimulatorRoute
+  '/intersections/$id': typeof AuthenticatedIntersectionsIdRoute
+  '/intersections': typeof AuthenticatedIntersectionsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -85,7 +111,10 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/emergency': typeof AuthenticatedEmergencyRoute
   '/_authenticated/optimizer': typeof AuthenticatedOptimizerRoute
+  '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/simulator': typeof AuthenticatedSimulatorRoute
+  '/_authenticated/intersections/$id': typeof AuthenticatedIntersectionsIdRoute
+  '/_authenticated/intersections/': typeof AuthenticatedIntersectionsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -96,7 +125,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/emergency'
     | '/optimizer'
+    | '/reports'
     | '/simulator'
+    | '/intersections/$id'
+    | '/intersections/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -105,7 +137,10 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/emergency'
     | '/optimizer'
+    | '/reports'
     | '/simulator'
+    | '/intersections/$id'
+    | '/intersections'
   id:
     | '__root__'
     | '/'
@@ -115,7 +150,10 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/emergency'
     | '/_authenticated/optimizer'
+    | '/_authenticated/reports'
     | '/_authenticated/simulator'
+    | '/_authenticated/intersections/$id'
+    | '/_authenticated/intersections/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -175,11 +213,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedOptimizerRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/reports': {
+      id: '/_authenticated/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof AuthenticatedReportsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/simulator': {
       id: '/_authenticated/simulator'
       path: '/simulator'
       fullPath: '/simulator'
       preLoaderRoute: typeof AuthenticatedSimulatorRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/intersections/': {
+      id: '/_authenticated/intersections/'
+      path: '/intersections'
+      fullPath: '/intersections/'
+      preLoaderRoute: typeof AuthenticatedIntersectionsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/intersections/$id': {
+      id: '/_authenticated/intersections/$id'
+      path: '/intersections/$id'
+      fullPath: '/intersections/$id'
+      preLoaderRoute: typeof AuthenticatedIntersectionsIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
@@ -190,7 +249,10 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedEmergencyRoute: typeof AuthenticatedEmergencyRoute
   AuthenticatedOptimizerRoute: typeof AuthenticatedOptimizerRoute
+  AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
   AuthenticatedSimulatorRoute: typeof AuthenticatedSimulatorRoute
+  AuthenticatedIntersectionsIdRoute: typeof AuthenticatedIntersectionsIdRoute
+  AuthenticatedIntersectionsIndexRoute: typeof AuthenticatedIntersectionsIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
@@ -198,7 +260,10 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedEmergencyRoute: AuthenticatedEmergencyRoute,
   AuthenticatedOptimizerRoute: AuthenticatedOptimizerRoute,
+  AuthenticatedReportsRoute: AuthenticatedReportsRoute,
   AuthenticatedSimulatorRoute: AuthenticatedSimulatorRoute,
+  AuthenticatedIntersectionsIdRoute: AuthenticatedIntersectionsIdRoute,
+  AuthenticatedIntersectionsIndexRoute: AuthenticatedIntersectionsIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
