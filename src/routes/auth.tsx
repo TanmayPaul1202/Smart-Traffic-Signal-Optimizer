@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { TrafficCone, Loader2, Activity, ShieldCheck, Zap, ArrowUpRight, Eye, EyeOff } from "lucide-react";
+import { Loader2, Activity, ShieldCheck, Zap, ArrowUpRight, Eye, EyeOff } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/use-auth";
@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BrandMark } from "@/components/brand-mark";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -102,7 +103,7 @@ function AuthPage() {
         <div className="absolute inset-0 opacity-50" style={{ backgroundImage: "linear-gradient(rgba(54,117,190,.07) 1px, transparent 1px),linear-gradient(90deg,rgba(54,117,190,.07) 1px,transparent 1px)", backgroundSize: "48px 48px", maskImage: "linear-gradient(to bottom,black,transparent 80%)" }} />
         <div className="absolute -right-40 top-16 h-[520px] w-[520px] rounded-full border border-cyan-400/20 shadow-[0_0_120px_rgba(14,165,233,.12)]" />
           <div className="relative flex items-center gap-3 font-semibold tracking-tight text-sidebar-accent-foreground">
-          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-primary/15 ring-1 ring-primary/30"><TrafficCone className="h-5 w-5 text-sidebar-primary" /></span><span className="max-w-[230px] leading-tight">Smart Traffic Signal Optimizer</span>
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-600 p-2 text-white shadow-md shadow-blue-600/20 ring-1 ring-white/60"><BrandMark className="h-full w-full" /></span><span className="max-w-[230px] leading-tight">Smart Traffic Signal Optimizer</span>
         </div>
         <div className="relative space-y-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/[.08] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[.16em] text-primary"><Activity className="h-3.5 w-3.5" /> Urban mobility intelligence</div>
@@ -130,7 +131,7 @@ function AuthPage() {
         <div className="relative w-full max-w-[440px] rounded-[28px] border border-white/80 bg-white/75 p-6 shadow-[0_28px_90px_-42px_rgba(31,77,139,.28)] ring-1 ring-blue-950/[.035] backdrop-blur-xl sm:p-9">
           <div className="mb-8 flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-600/20"><TrafficCone className="h-5 w-5" /></span>
+              <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-600 p-2 text-white shadow-lg shadow-blue-600/20"><BrandMark className="h-full w-full" /></span>
               <div><p className="max-w-[190px] text-xs font-semibold leading-tight tracking-tight text-slate-900">Smart Traffic Signal Optimizer</p><p className="mt-1 text-[8px] font-semibold uppercase tracking-[.12em] text-slate-400">Intelligent Adaptive Traffic Management System</p></div>
             </div>
             <div className="flex items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-2.5 py-1.5 text-[10px] font-medium text-emerald-700"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500"/> Secure</div>

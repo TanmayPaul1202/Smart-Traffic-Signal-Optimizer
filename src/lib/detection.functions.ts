@@ -49,7 +49,7 @@ export const detectVehicles = createServerFn({ method: "POST" })
       const binary = atob(match[2]!);
       const bytes = Uint8Array.from(binary, (char) => char.charCodeAt(0));
       const form = new FormData();
-      form.set("file", new Blob([bytes], { type: match[1] }), "camera-frame.jpg");
+      form.set("file", new Blob([bytes], { type: match[1]! }), "camera-frame.jpg");
       form.set("lanes", String(data.lanes));
       const endpoint = new URL("/detect", serviceUrl);
       const response = await fetch(endpoint, {

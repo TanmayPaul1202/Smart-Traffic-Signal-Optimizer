@@ -80,7 +80,8 @@ function DetectionPage() {
   const [cameraEnabled, setCameraEnabled] = useState(false);
 
   useEffect(() => {
-    if (videoUrl) return () => URL.revokeObjectURL(videoUrl);
+    if (!videoUrl) return undefined;
+    return () => URL.revokeObjectURL(videoUrl);
   }, [videoUrl]);
 
   useEffect(() => {

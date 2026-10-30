@@ -17,6 +17,7 @@ import { useAuth, ROLE_LABEL, type AppRole } from "@/hooks/use-auth";
 import { useSimulation } from "@/hooks/use-simulation";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { BrandMark } from "@/components/brand-mark";
 
 const NAV: { to: string; label: string; icon: typeof LayoutDashboard; roles?: AppRole[] }[] = [
   { to: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -65,7 +66,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       >
         <div className="mb-9 flex items-center justify-between px-2 pt-1">
           <div className="flex items-center gap-3 font-semibold tracking-tight text-sidebar-accent-foreground">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-primary/15 ring-1 ring-primary/30"><TrafficCone className="h-5 w-5 text-sidebar-primary" /></span>
+            <span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-indigo-600 p-2 text-white shadow-md shadow-blue-600/20 ring-1 ring-white/60"><BrandMark className="h-full w-full" /></span>
             <span className="min-w-0 text-[13px] leading-tight">Smart Traffic Signal Optimizer<span className="mt-1 block text-[8px] font-medium uppercase tracking-[.12em] text-muted-foreground">Intelligent Adaptive Traffic Management System</span></span>
           </div>
           <button className="text-sidebar-foreground lg:hidden" onClick={() => setOpen(false)} aria-label="Close menu">
