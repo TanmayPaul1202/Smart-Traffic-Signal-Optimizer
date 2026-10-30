@@ -69,7 +69,7 @@ function CameraDashboard() {
         <Stat label="Simulator avg wait" value={`${fmt(m.avgWait ?? 0, 1)}s`} />
       </div>
       <div className="grid gap-6 xl:grid-cols-2">
-        <Panel title="Camera photo & AI counts" subtitle={cur ? new Date(cur.created_at).toLocaleString() : undefined}>
+        <Panel title="Camera photo & AI counts" subtitle={cur ? new Date(cur.created_at).toLocaleString() : ""}>
           {q.isLoading ? <Loading /> : q.error ? <ErrorState error={q.error} /> : !cur ? (
             <Empty label="No photos uploaded yet"><Button asChild variant="outline"><Link to="/detection">Upload a photo</Link></Button></Empty>
           ) : (

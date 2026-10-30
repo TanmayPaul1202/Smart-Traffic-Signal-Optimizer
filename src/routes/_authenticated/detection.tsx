@@ -141,7 +141,7 @@ async function saveResult(uid: string, image: string, lanes: number, dets: Detec
   const blob = await (await fetch(image)).blob();
   const path = `${uid}/${Date.now()}.jpg`;
   const up = await supabase.storage.from("camera-uploads").upload(path, blob, { contentType: "image/jpeg" });
-  if (up.error) return toast.error("Could not save photo: " + up.error.message);
+  if (up.error) { toast.error("Could not save photo: " + up.error.message); return; }
   const lane_counts = Array.from({ length: lanes }, (_, l) => dets.filter((d) => laneOf(d, lanes) === l).length);
   const { error } = await supabase.from("camera_detections").insert({ user_id: uid, image_path: path, lanes, total: dets.length, lane_counts, detections: dets as never });
   if (error) toast.error("Could not save result: " + error.message);
