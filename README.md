@@ -105,6 +105,11 @@ Configure browser-safe values at build time and server-only values in the app se
 | `VISION_API_TOKEN` | App server and vision service | For detection | Shared bearer token protecting the inference endpoint; use the same secret on both services |
 | `YOLO_MODEL` | Vision service | No | Model filename/path or supported Ultralytics model name; defaults to `yolov8n.pt` |
 | `YOLO_CONFIDENCE` | Vision service | No | Detection confidence threshold; defaults to `0.35` |
+| `VITE_SITE_URL` | Browser build | Production | Canonical public HTTPS origin used by canonical links, sitemap, and robots.txt |
+| `VITE_GA4_ID` | Browser build | No | GA4 measurement ID; analytics loads only after visitor consent |
+| `VITE_SEARCH_CONSOLE_VERIFICATION` | Browser build | No | Google Search Console verification value |
+| `CONTACT_WEBHOOK_URL` | App server | Optional | HTTPS endpoint that accepts `{ name, email, message }` JSON |
+| `CONTACT_WEBHOOK_TOKEN` | App server | Optional | Bearer token for the contact webhook; never expose as a `VITE_*` value |
 
 Example local settings (replace the placeholders):
 
@@ -119,6 +124,10 @@ DATABASE_URL=YOUR_POSTGRES_CONNECTION_STRING
 
 VISION_SERVICE_URL=http://localhost:8000
 VISION_API_TOKEN=replace-with-the-same-long-random-secret-on-both-services
+VITE_SITE_URL=SET_TO_YOUR_PUBLIC_HTTPS_ORIGIN
+# Optional; keep these server secrets in your host's secret manager.
+CONTACT_WEBHOOK_URL=SET_TO_PROVIDER_HTTPS_ENDPOINT
+CONTACT_WEBHOOK_TOKEN=replace-with-a-provider-issued-secret
 ```
 
 `VITE_*` values are bundled for client use. Never put a service-role key, database password, or vision token in a `VITE_*` variable, a checked-in file, or client-side code.
@@ -198,6 +207,9 @@ python -m unittest
 ## Deployment notes
 
 - Deploy the TanStack Start app and vision service as separate services.
+- Build with `VITE_SITE_URL` set to the final HTTPS origin. GA4 and Search Console values are optional; verify Search Console ownership and submit `/sitemap.xml` after deployment.
+- Configure the contact webhook URL and bearer token as server runtime secrets. The endpoint must accept JSON fields `name`, `email`, and `message`; test delivery and retention with the provider before launch. Contact throttling is best-effort per server isolate, so enable a managed edge rate limit and bot challenge at the hosting layer for public production traffic.
+- Ensure the hosting layer redirects HTTP to HTTPS. The app adds HSTS on HTTPS responses and standard browser security headers.
 - Provide server-only values through the hosting platform's secret manager. `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` must be available during the client build; server secrets must be available at runtime.
 - Deploy the vision API behind HTTPS, restrict access to the app server where practical, and provision its model and shared token securely.
 - Configure Supabase Auth redirect URLs, OAuth providers, email policy, database migrations, Storage, and Realtime for the production project.

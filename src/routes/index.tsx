@@ -28,6 +28,9 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { BrandMark } from "@/components/brand-mark";
+import { ContactForm } from "@/components/contact-form";
+import { getPublicSiteUrl } from "@/lib/public-site-url";
+const siteUrl = getPublicSiteUrl(import.meta.env["VITE_SITE_URL"]);
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import {
   compareModes,
@@ -56,8 +59,12 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: RoutePageMeta.title },
       { property: "og:description", content: RoutePageMeta.description },
       { property: "og:type", content: "website" },
+      ...(siteUrl ? [{ property: "og:url", content: siteUrl }] : []),
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: RoutePageMeta.title },
+      { name: "twitter:description", content: RoutePageMeta.description },
     ],
+    links: siteUrl ? [{ rel: "canonical", href: siteUrl }] : [],
   }),
   component: LandingPage,
 });
@@ -104,6 +111,15 @@ function LandingPage() {
 
   return (
     <main className="marketing-page">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        name: "Smart Traffic Signal Optimizer",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web",
+        description: RoutePageMeta.description,
+        ...(siteUrl ? { url: siteUrl } : {}),
+      }) }} />
       <header className="marketing-nav">
         <div className="marketing-nav-inner">
           <a href="#home" className="marketing-brand" aria-label="Smart Traffic Signal Optimizer home" onClick={closeMenu}>
@@ -273,7 +289,7 @@ function LandingPage() {
         <div className="marketing-contact-glow" />
         <div className="marketing-container marketing-contact-layout">
           <div><span className="marketing-eyebrow">TAKE A CLOSER LOOK</span><h2>Make your next move<br /><span>an intelligent one.</span></h2><p>Explore the existing command center or sign in to test the simulator and project workflows.</p></div>
-          <div className="marketing-contact-actions"><Link to="/dashboard" className="marketing-button marketing-button-primary">Explore platform <ArrowRight size={17} /></Link><Link to="/auth" className="marketing-contact-login">Log in to your workspace <ArrowUpRight size={15} /></Link><small>No public signal connections. Simulation only.</small></div>
+          <div className="marketing-contact-actions"><ContactForm /><Link to="/dashboard" className="marketing-button marketing-button-primary">Explore platform <ArrowRight size={17} /></Link><Link to="/auth" className="marketing-contact-login">Log in to your workspace <ArrowUpRight size={15} /></Link><small>No public signal connections. Simulation only.</small></div>
         </div>
       </section>
 
@@ -284,7 +300,7 @@ function LandingPage() {
               <a href="#home" className="marketing-brand"><span className="marketing-brand-mark"><BrandMark /></span><span className="marketing-brand-copy"><strong>Smart Traffic Signal Optimizer</strong><small>INTELLIGENT ADAPTIVE TRAFFIC MANAGEMENT</small></span></a>
               <p>Independent TCS iON Hackathon project.<br />Demonstration and simulation only.</p>
             </div>
-            <nav className="marketing-footer-links" aria-label="Footer navigation"><a href="#about">About</a><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#technology">Technology</a><Link to="/auth">Log in</Link><Link to="/dashboard">Explore platform</Link></nav>
+            <nav className="marketing-footer-links" aria-label="Footer navigation"><a href="#about">About</a><a href="#features">Features</a><a href="#workflow">How it works</a><a href="#technology">Technology</a><Link to="/privacy">Privacy</Link><Link to="/auth">Log in</Link><Link to="/dashboard">Explore platform</Link></nav>
           </div>
           <div className="marketing-footer-bottom">
             <span className="marketing-footer-copyright">© {new Date().getFullYear()} Smart Traffic Signal Optimizer</span>
@@ -294,6 +310,13 @@ function LandingPage() {
           </div>
         </div>
       </footer>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        name: "Smart Traffic Signal Optimizer",
+        description: RoutePageMeta.description,
+        ...(siteUrl ? { url: siteUrl } : {}),
+      }).replace(/</g, "\\u003c") }} />
     </main>
   );
 }

@@ -47,8 +47,8 @@ html {
 .marketing-nav { position: sticky; z-index: 50; top: 0; height: 76px; border-bottom: 1px solid rgba(219,231,243,.8); background: rgba(255,255,255,.88); backdrop-filter: blur(18px); }
 .marketing-nav-inner { width: min(1240px, calc(100% - 48px)); height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .marketing-brand { display: inline-flex; align-items: center; gap: 9px; color: var(--m-ink); text-decoration: none; flex: 0 1 auto; min-width: 0; }
-.marketing-brand-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 13px; color: #fff; background: linear-gradient(145deg,#23b9ff,#1374ff 60%,#6d62fb); box-shadow: 0 7px 18px #1681ff3d; }
-.marketing-brand-mark svg { width: 24px; height: 24px; }
+.marketing-brand-mark { display: grid; place-items: center; width: 40px; height: 40px; flex: 0 0 40px; }
+.marketing-brand-mark img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .marketing-brand-copy { display: grid; gap: 2px; line-height: 1; }
 .marketing-brand-copy strong { font-size: 12px; font-weight: 750; letter-spacing: -.4px; white-space: nowrap; }
 .marketing-brand-copy strong b { color: var(--m-blue); }
@@ -591,4 +591,27 @@ html {
   .marketing-footer-author,
   .marketing-footer-disclaimer,
   .marketing-footer-bottom a { grid-column: 1; grid-row: auto; justify-self: start; }
+}
+.auth-page-card { max-height: calc(100dvh - 1.5rem); }
+
+@media (max-height: 760px) {
+  .auth-page-card { padding: 1rem; }
+  .auth-page-card > .mb-6 { margin-bottom: .875rem; }
+  .auth-page-card > .mb-8 { margin-bottom: 1rem; }
+  .auth-page-card [role="tabpanel"] form { padding-top: .75rem; }
+  .auth-page-card [role="tabpanel"] form.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: .625rem; }
+  .auth-page-card [role="tabpanel"] input { height: 2.5rem; }
+  .auth-page-card [role="tabpanel"] button[type="submit"] { height: 2.75rem; }
+  .auth-page-card .my-5 { margin-top: .75rem; margin-bottom: .75rem; }
+  .auth-page-card > button:last-child { height: 2.75rem; }
+}
+
+@media (max-height: 620px) {
+  .auth-page-card { padding: .75rem; }
+  .auth-page-card > .mb-6 { margin-bottom: .625rem; }
+  .auth-page-card > .mb-8 { margin-bottom: .75rem; }
+  .auth-page-card [role="tabpanel"] form { padding-top: .5rem; }
+  .auth-page-card [role="tabpanel"] form.space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: .375rem; }
+  .auth-page-card .my-5 { margin-top: .5rem; margin-bottom: .5rem; }
+  .auth-page-card > button:last-child { height: 2.5rem; }
 }

@@ -14,6 +14,11 @@ import appCss from "../styles.css?url";
 import { AuthProvider } from "@/hooks/use-auth";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { AnalyticsConsent } from "@/components/analytics-consent";
+import { getPublicSiteUrl } from "@/lib/public-site-url";
+
+const siteUrl = getPublicSiteUrl(import.meta.env["VITE_SITE_URL"]);
+const searchConsoleVerification = import.meta.env["VITE_SEARCH_CONSOLE_VERIFICATION"];
 
 function NotFoundComponent() {
   return (
@@ -72,13 +77,18 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "theme-color", content: "#f7fbff" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(siteUrl ? [
+        { property: "og:image", content: `${siteUrl}/traffic-light-warning-sign-icon.png` },
+        { name: "twitter:image", content: `${siteUrl}/traffic-light-warning-sign-icon.png` },
+      ] : []),
+      ...(searchConsoleVerification ? [{ name: "google-site-verification", content: searchConsoleVerification }] : []),
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600;700;800&display=swap" },
       { rel: "stylesheet", href: appCss },
-      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "icon", href: "/traffic-light-warning-sign-icon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -117,6 +127,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <Outlet />
+        <AnalyticsConsent />
         <Toaster richColors position="top-right" />
       </AuthProvider>
     </QueryClientProvider>
